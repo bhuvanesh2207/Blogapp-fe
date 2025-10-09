@@ -1,70 +1,198 @@
-# Getting Started with Create React App
+# Blog Frontend Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive React-based blog application with secure cookie-based session authentication. Users can create, read, update, and delete blogs, with user-specific blog management and protected routes.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🔐 Authentication Overview
 
-### `npm start`
+The app uses **Cookie-based Session Authentication** with a Spring Boot backend.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+**How it Works:**
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. **Login**
 
-### `npm test`
+   * User submits credentials via login form.
+   * Backend validates credentials and creates a session.
+   * JSESSIONID cookie is sent to the browser.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+2. **Protected Routes**
 
-### `npm run build`
+   * Frontend `ProtectedRoute` component checks authentication via `/api/auth/check`.
+   * Redirects unauthenticated users to the login page.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+3. **API Requests**
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   * All protected API requests include session cookies using `withCredentials: true`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 🏗️ Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+src/
+├── components/
+│      ├── Login.jsx
+│      ├── SignUp.jsx
+│      |── ProtectedRoute.jsx
+│      ├── CreateBlog.jsx
+│      ├── GetAllBlogs.jsx
+│      ├── GetBlogById.jsx
+│      ├── UpdateBlog.jsx
+│      ├── DeleteBlog.jsx
+│      |── MyBlogs.jsx
+│      └── Navbar.jsx
+├── styles/                     # CSS files for components
+├── App.js
+└── index.js
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🚀 Getting Started
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Prerequisites
 
-## Learn More
+* Node.js (v14+)
+* npm or yarn
+* Spring Boot backend running on `http://localhost:8080`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Installation
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. Clone the repository:
 
-### Code Splitting
+```bash
+git clone <repository-url>
+cd blog-fe
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+2. Install dependencies:
 
-### Analyzing the Bundle Size
+```bash
+npm install
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+3. Start the development server:
 
-### Making a Progressive Web App
+```bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+4. Access the app at:
 
-### Advanced Configuration
+```
+http://localhost:3000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## 🔧 Backend API Endpoints
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+| Endpoint            | Method | Description                 |
+| ------------------- | ------ | --------------------------- |
+| `/api/auth/login`   | POST   | User login                  |
+| `/api/auth/signup`  | POST   | User registration           |
+| `/api/auth/check`   | GET    | Authentication status check |
+| `/api/auth/logout`  | POST   | Logout user                 |
+| `/api/blogs`        | GET    | Get all blogs               |
+| `/api/blogs/create` | POST   | Create a new blog           |
+| `/api/blogs/:id`    | GET    | Get blog by ID              |
+| `/api/blogs/update/:id`    | PUT    | Update blog                 |
+| `/api/blogs//delete/:id`    | DELETE | Delete blog                 |
 
-### `npm run build` fails to minify
+> Ensure backend is configured to allow credentials (`allowCredentials=true`) for CORS.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+## 🎯 Key Features
+
+* **User Authentication**
+
+  * Session-based login/logout
+  * Protected routes
+  * Automatic session validation
+
+* **Blog Management**
+
+  * Create, read, update, delete blogs
+  * User-specific blogs
+  * Image support
+  * Timestamp formatting (DD-MM-YYYY HH:mm)
+
+* **Responsive Design**
+
+  * Full-width navbar
+  * Body content occupies 80% width with 10% margins
+  * Mobile-friendly and modern UI
+
+* **Security**
+
+  * Cookie-based session authentication
+  * HttpOnly and secure cookies
+  * Route-level protection
+
+---
+
+## 💡 Recommended Frontend Practices
+
+* Wrap protected pages with `ProtectedRoute` to enforce authentication.
+* Include `withCredentials: true` in all Axios requests to protected APIs.
+* Display timestamps in a user-friendly format using `toLocaleString`.
+* Use a consistent color palette and CSS variables for global styling.
+
+---
+
+## 🔍 Component Overview
+
+### `ProtectedRoute.jsx`
+
+```javascript
+const ProtectedRoute = ({ children }) => {
+  const [isAuth, setIsAuth] = useState(null);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        await axios.get("http://localhost:8080/api/auth/check", { withCredentials: true });
+        setIsAuth(true);
+      } catch {
+        setIsAuth(false);
+      }
+    };
+    checkAuth();
+  }, []);
+
+  return isAuth ? children : <Navigate to="/login" />;
+};
+```
+
+### `Login.jsx` (Example)
+
+```javascript
+const handleLogin = async (e) => {
+  e.preventDefault();
+  try {
+    const response = await axios.post(
+      "http://localhost:8080/api/auth/login",
+      { username, password },
+      { withCredentials: true }
+    );
+    if (response.status === 200) navigate("/blogs");
+  } catch {
+    alert("Login failed");
+  }
+};
+```
+
+---
+
+## 🐛 Troubleshooting
+
+* **CORS Errors:** Ensure backend allows credentials and correct origin.
+* **Session Issues:** Verify `withCredentials: true` on all API calls and proper backend session handling.
+* **Authentication Failures:** Confirm `/api/auth/check` is working and session is valid.
+
+---
+## 🔚 Conclusion
+
+This React-based blog frontend demonstrates a modern, secure, and responsive application architecture with session-based authentication. It provides full CRUD functionality for blogs, user-specific access control, and a clean, professional UI.
