@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "../styles/Auth.css";
@@ -8,6 +8,11 @@ function Login() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const usernameRef = useRef(null); // <-- new ref
+
+  useEffect(() => {
+    usernameRef.current?.focus(); // Auto-focus when component mounts
+  }, []);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -41,6 +46,7 @@ function Login() {
         <form onSubmit={handleLogin} className="auth-form">
           <div className="input-group">
             <input
+              ref={usernameRef} // <-- attach ref here
               type="text"
               placeholder="Enter your username"
               value={username}

@@ -1,70 +1,294 @@
-# Getting Started with Create React App
+# Blog Frontend Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based blog application with secure authentication system using cookie-based sessions.
 
-## Available Scripts
+## 🔐 Authentication System Overview
 
-In the project directory, you can run:
+This application uses **Cookie-based Session Authentication** with Spring Boot backend. The authentication flow ensures secure access to protected routes and API endpoints.
 
-### `npm start`
+### How Authentication Works
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+#### 1. Login Process
+```javascript
+// User enters credentials and submits login form
+const response = await axios.post(
+  "http://localhost:8080/api/auth/login",
+  { username, password },
+  { withCredentials: true }  // Sends cookies with request
+);
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+#### 2. Session Creation (Backend)
+```java
+// Spring Boot creates session and stores authentication
+Authentication auth = new UsernamePasswordAuthenticationToken(user, null, authorities);
+SecurityContextHolder.getContext().setAuthentication(auth);
 
-### `npm test`
+// Stores in HTTP session
+session.setAttribute(
+    HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
+    SecurityContextHolder.getContext()
+);
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+// Spring automatically sends JSESSIONID cookie to browser
+```
 
-### `npm run build`
+#### 3. Protected Route Access
+```javascript
+// ProtectedRoute component checks authentication before rendering
+useEffect(() => {
+  const checkAuth = async () => {
+    try {
+      await axios.get("http://localhost:8080/api/auth/check", {
+        withCredentials: true,  // Sends session cookie
+      });
+      setIsAuth(true);  // User is authenticated
+    } catch (err) {
+      setIsAuth(false); // User not authenticated, redirect to login
+    }
+  };
+  checkAuth();
+}, []);
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+#### 4. API Requests with Authentication
+```javascript
+// All protected API calls include session cookie
+const response = await axios.post(
+  "http://localhost:8080/api/blogs/create",
+  blogData,
+  { withCredentials: true }  // Automatically includes session cookie
+);
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🏗️ Project Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+├── components/
+│   ├── Auth/
+│   │   ├── Login.jsx           # Login form with session authentication
+│   │   ├── SignUp.jsx          # User registration
+│   │   └── ProtectedRoute.jsx  # Authentication guard component
+│   ├── Blog/
+│   │   ├── CreateBlog.jsx      # Create new blog post
+│   │   ├── GetAllBlogs.jsx     # Display all blogs
+│   │   ├── GetBlogById.jsx     # View specific blog
+│   │   ├── UpdateBlog.jsx      # Edit blog post
+│   │   ├── DeleteBlog.jsx      # Delete blog post
+│   │   └── MyBlogs.jsx         # User's own blogs
+│   └── Navbar.jsx              # Navigation with logout functionality
+├── styles/                     # CSS files for components
+├── App.js                      # Main app with protected routes
+└── index.js                    # Application entry point
+```
 
-### `npm run eject`
+## 🔄 Authentication Flow Diagram
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+1. User Login
+   ↓
+2. Frontend sends credentials to backend
+   ↓
+3. Backend validates credentials
+   ↓
+4. Backend creates session with authentication
+   ↓
+5. Backend sends JSESSIONID cookie to browser
+   ↓
+6. User tries to access protected route
+   ↓
+7. ProtectedRoute checks authentication via /api/auth/check
+   ↓
+8. Backend validates session cookie
+   ↓
+9. If valid: Show protected content
+   If invalid: Redirect to login
+   ↓
+10. User makes API requests with session cookie
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🛡️ Security Features
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Cookie-Based Authentication
+- **Session cookies** store authentication state
+- **HttpOnly cookies** prevent XSS attacks
+- **Secure cookies** for HTTPS environments
+- **Automatic cookie handling** with `withCredentials: true`
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Route Protection
+- **ProtectedRoute wrapper** guards all sensitive routes
+- **Authentication check** before component rendering
+- **Automatic redirect** to login for unauthenticated users
+- **Session validation** on every protected API call
 
-## Learn More
+### Backend Integration
+- **Spring Boot session management**
+- **SecurityContext** stores user authentication
+- **Session persistence** across requests
+- **Automatic session extraction** from cookies
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🚀 Getting Started
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Prerequisites
+- Node.js (v14 or higher)
+- npm or yarn
+- Spring Boot backend running on `http://localhost:8080`
 
-### Code Splitting
+### Installation
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+1. **Clone the repository**
+```bash
+git clone <repository-url>
+cd blog-fe
+```
 
-### Analyzing the Bundle Size
+2. **Install dependencies**
+```bash
+npm install
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+3. **Start the development server**
+```bash
+npm start
+```
 
-### Making a Progressive Web App
+4. **Access the application**
+```
+http://localhost:3000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 📋 Available Scripts
 
-### Advanced Configuration
+- `npm start` - Runs the app in development mode
+- `npm build` - Builds the app for production
+- `npm test` - Launches the test runner
+- `npm eject` - Ejects from Create React App
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🔧 Configuration
 
-### Deployment
+### Backend API Configuration
+The application expects the backend to be running on `http://localhost:8080` with the following endpoints:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- `POST /api/auth/login` - User login
+- `POST /api/auth/signup` - User registration
+- `GET /api/auth/check` - Authentication status check
+- `POST /api/auth/logout` - User logout
+- `GET /api/blogs` - Get all blogs
+- `POST /api/blogs/create` - Create new blog
+- `GET /api/blogs/:id` - Get blog by ID
+- `PUT /api/blogs/:id` - Update blog
+- `DELETE /api/blogs/:id` - Delete blog
 
-### `npm run build` fails to minify
+### CORS Configuration
+Ensure your Spring Boot backend is configured to accept credentials:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```java
+@CrossOrigin(origins = "http://localhost:3000", allowCredentials = "true")
+```
+
+## 🎯 Key Features
+
+### User Authentication
+- Secure login/logout functionality
+- Session-based authentication
+- Protected route access
+- Automatic session validation
+
+### Blog Management
+- Create, read, update, delete blog posts
+- User-specific blog management
+- Real-time authentication checks
+- Responsive design
+
+### Security
+- Cookie-based session management
+- CSRF protection through session cookies
+- Secure credential handling
+- Route-level protection
+
+## 🔍 Understanding the Code
+
+### Authentication Components
+
+#### ProtectedRoute.jsx
+```javascript
+// Wraps components that require authentication
+const ProtectedRoute = ({ children }) => {
+  const [isAuth, setIsAuth] = useState(null);
+  
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        await axios.get("http://localhost:8080/api/auth/check", {
+          withCredentials: true,
+        });
+        setIsAuth(true);
+      } catch (err) {
+        setIsAuth(false);
+      }
+    };
+    checkAuth();
+  }, []);
+  
+  return isAuth ? children : <Navigate to="/login" />;
+};
+```
+
+#### Login.jsx
+```javascript
+// Handles user login with session creation
+const handleLogin = async (e) => {
+  e.preventDefault();
+  try {
+    const response = await axios.post(
+      "http://localhost:8080/api/auth/login",
+      { username, password },
+      { withCredentials: true }
+    );
+    if (response.status === 200) {
+      navigate("/blogs");
+    }
+  } catch (error) {
+    alert("Login failed");
+  }
+};
+```
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+1. **CORS Errors**
+   - Ensure backend allows credentials: `allowCredentials = "true"`
+   - Check that frontend and backend are on different ports
+
+2. **Session Not Persisting**
+   - Verify `withCredentials: true` is set on all API calls
+   - Check that backend is properly setting session cookies
+
+3. **Authentication Check Failing**
+   - Ensure backend `/api/auth/check` endpoint is working
+   - Verify session is being stored correctly in backend
+
+## 📚 Learning Resources
+
+This application demonstrates:
+- React functional components with hooks
+- Axios HTTP client configuration
+- Cookie-based authentication
+- Route protection patterns
+- Session management
+- Error handling in React applications
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License.

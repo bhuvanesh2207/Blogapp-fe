@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/Auth.css";
 
@@ -12,7 +12,12 @@ const Signup = () => {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const navigate = useNavigate(); // Add this hook
+  const navigate = useNavigate();
+  const usernameRef = useRef(null); // <-- new ref
+
+  useEffect(() => {
+    usernameRef.current?.focus(); // Auto-focus on mount
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -41,7 +46,6 @@ const Signup = () => {
       setMessage(data.message || "Signup successful!");
       setFormData({ username: "", email: "", password: "" });
 
-      // Optional: Redirect to login after successful signup
       setTimeout(() => {
         navigate("/login");
       }, 2000);
@@ -71,6 +75,7 @@ const Signup = () => {
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="input-group">
             <input
+              ref={usernameRef} // <-- attach ref here
               type="text"
               name="username"
               placeholder="Choose a username"
