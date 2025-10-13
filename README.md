@@ -1,5 +1,6 @@
 # Blog Frontend Application
 
+<<<<<<< HEAD
 A React-based blog application with secure authentication system using cookie-based sessions.
 
 ## 🔐 Authentication System Overview
@@ -9,16 +10,18 @@ This application uses **Cookie-based Session Authentication** with Spring Boot b
 ### How Authentication Works
 
 #### 1. Login Process
+
 ```javascript
 // User enters credentials and submits login form
 const response = await axios.post(
   "http://localhost:8080/api/auth/login",
   { username, password },
-  { withCredentials: true }  // Sends cookies with request
+  { withCredentials: true } // Sends cookies with request
 );
 ```
 
 #### 2. Session Creation (Backend)
+
 ```java
 // Spring Boot creates session and stores authentication
 Authentication auth = new UsernamePasswordAuthenticationToken(user, null, authorities);
@@ -34,15 +37,16 @@ session.setAttribute(
 ```
 
 #### 3. Protected Route Access
+
 ```javascript
 // ProtectedRoute component checks authentication before rendering
 useEffect(() => {
   const checkAuth = async () => {
     try {
       await axios.get("http://localhost:8080/api/auth/check", {
-        withCredentials: true,  // Sends session cookie
+        withCredentials: true, // Sends session cookie
       });
-      setIsAuth(true);  // User is authenticated
+      setIsAuth(true); // User is authenticated
     } catch (err) {
       setIsAuth(false); // User not authenticated, redirect to login
     }
@@ -52,12 +56,13 @@ useEffect(() => {
 ```
 
 #### 4. API Requests with Authentication
+
 ```javascript
 // All protected API calls include session cookie
 const response = await axios.post(
   "http://localhost:8080/api/blogs/create",
   blogData,
-  { withCredentials: true }  // Automatically includes session cookie
+  { withCredentials: true } // Automatically includes session cookie
 );
 ```
 
@@ -111,18 +116,21 @@ src/
 ## 🛡️ Security Features
 
 ### Cookie-Based Authentication
+
 - **Session cookies** store authentication state
 - **HttpOnly cookies** prevent XSS attacks
 - **Secure cookies** for HTTPS environments
 - **Automatic cookie handling** with `withCredentials: true`
 
 ### Route Protection
+
 - **ProtectedRoute wrapper** guards all sensitive routes
 - **Authentication check** before component rendering
 - **Automatic redirect** to login for unauthenticated users
 - **Session validation** on every protected API call
 
 ### Backend Integration
+
 - **Spring Boot session management**
 - **SecurityContext** stores user authentication
 - **Session persistence** across requests
@@ -131,6 +139,7 @@ src/
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 - Node.js (v14 or higher)
 - npm or yarn
 - Spring Boot backend running on `http://localhost:8080`
@@ -138,22 +147,95 @@ src/
 ### Installation
 
 1. **Clone the repository**
+
 ```bash
 git clone <repository-url>
 cd blog-fe
 ```
 
-2. **Install dependencies**
+2. # **Install dependencies**
+   A modern, responsive React-based blog application with secure cookie-based session authentication. Users can create, read, update, and delete blogs, with user-specific blog management and protected routes.
+
+---
+
+## 🔐 Authentication Overview
+
+The app uses **Cookie-based Session Authentication** with a Spring Boot backend.
+
+**How it Works:**
+
+1. **Login**
+
+   - User submits credentials via login form.
+   - Backend validates credentials and creates a session.
+   - JSESSIONID cookie is sent to the browser.
+
+2. **Protected Routes**
+
+   - Frontend `ProtectedRoute` component checks authentication via `/api/auth/check`.
+   - Redirects unauthenticated users to the login page.
+
+3. **API Requests**
+
+   - All protected API requests include session cookies using `withCredentials: true`.
+
+---
+
+## 🏗️ Project Structure
+
+```
+src/
+├── components/
+│      ├── Login.jsx
+│      ├── SignUp.jsx
+│      |── ProtectedRoute.jsx
+│      ├── CreateBlog.jsx
+│      ├── GetAllBlogs.jsx
+│      ├── GetBlogById.jsx
+│      ├── UpdateBlog.jsx
+│      ├── DeleteBlog.jsx
+│      |── MyBlogs.jsx
+│      └── Navbar.jsx
+├── styles/                     # CSS files for components
+├── App.js
+└── index.js
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js (v14+)
+- npm or yarn
+- Spring Boot backend running on `http://localhost:8080`
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone <repository-url>
+cd blog-fe
+```
+
+2. Install dependencies:
+
+> > > > > > > 47e84002767c603c0d1d8001ce9fe738b1b7f6ef
+
 ```bash
 npm install
 ```
 
-3. **Start the development server**
+<<<<<<< HEAD 3. **Start the development server**
+
 ```bash
 npm start
 ```
 
 4. **Access the application**
+
 ```
 http://localhost:3000
 ```
@@ -168,6 +250,7 @@ http://localhost:3000
 ## 🔧 Configuration
 
 ### Backend API Configuration
+
 The application expects the backend to be running on `http://localhost:8080` with the following endpoints:
 
 - `POST /api/auth/login` - User login
@@ -181,6 +264,7 @@ The application expects the backend to be running on `http://localhost:8080` wit
 - `DELETE /api/blogs/:id` - Delete blog
 
 ### CORS Configuration
+
 Ensure your Spring Boot backend is configured to accept credentials:
 
 ```java
@@ -190,18 +274,21 @@ Ensure your Spring Boot backend is configured to accept credentials:
 ## 🎯 Key Features
 
 ### User Authentication
+
 - Secure login/logout functionality
 - Session-based authentication
 - Protected route access
 - Automatic session validation
 
 ### Blog Management
+
 - Create, read, update, delete blog posts
 - User-specific blog management
 - Real-time authentication checks
 - Responsive design
 
 ### Security
+
 - Cookie-based session management
 - CSRF protection through session cookies
 - Secure credential handling
@@ -212,11 +299,12 @@ Ensure your Spring Boot backend is configured to accept credentials:
 ### Authentication Components
 
 #### ProtectedRoute.jsx
-```javascript
+
+````javascript
 // Wraps components that require authentication
 const ProtectedRoute = ({ children }) => {
   const [isAuth, setIsAuth] = useState(null);
-  
+
   useEffect(() => {
     const checkAuth = async () => {
       try {
@@ -225,19 +313,117 @@ const ProtectedRoute = ({ children }) => {
         });
         setIsAuth(true);
       } catch (err) {
+=======
+3. Start the development server:
+
+```bash
+npm start
+````
+
+4. Access the app at:
+
+```
+http://localhost:3000
+```
+
+---
+
+## 🔧 Backend API Endpoints
+
+| Endpoint                 | Method | Description                 |
+| ------------------------ | ------ | --------------------------- |
+| `/api/auth/login`        | POST   | User login                  |
+| `/api/auth/signup`       | POST   | User registration           |
+| `/api/auth/check`        | GET    | Authentication status check |
+| `/api/auth/logout`       | POST   | Logout user                 |
+| `/api/blogs`             | GET    | Get all blogs               |
+| `/api/blogs/create`      | POST   | Create a new blog           |
+| `/api/blogs/:id`         | GET    | Get blog by ID              |
+| `/api/blogs/update/:id`  | PUT    | Update blog                 |
+| `/api/blogs//delete/:id` | DELETE | Delete blog                 |
+
+> Ensure backend is configured to allow credentials (`allowCredentials=true`) for CORS.
+
+---
+
+## 🎯 Key Features
+
+- **User Authentication**
+
+  - Session-based login/logout
+  - Protected routes
+  - Automatic session validation
+
+- **Blog Management**
+
+  - Create, read, update, delete blogs
+  - User-specific blogs
+  - Image support
+  - Timestamp formatting (DD-MM-YYYY HH:mm)
+
+- **Responsive Design**
+
+  - Full-width navbar
+  - Body content occupies 80% width with 10% margins
+  - Mobile-friendly and modern UI
+
+- **Security**
+
+  - Cookie-based session authentication
+  - HttpOnly and secure cookies
+  - Route-level protection
+
+---
+
+## 💡 Recommended Frontend Practices
+
+- Wrap protected pages with `ProtectedRoute` to enforce authentication.
+- Include `withCredentials: true` in all Axios requests to protected APIs.
+- Display timestamps in a user-friendly format using `toLocaleString`.
+- Use a consistent color palette and CSS variables for global styling.
+
+---
+
+## 🔍 Component Overview
+
+### `ProtectedRoute.jsx`
+
+```javascript
+const ProtectedRoute = ({ children }) => {
+  const [isAuth, setIsAuth] = useState(null);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        await axios.get("http://localhost:8080/api/auth/check", { withCredentials: true });
+        setIsAuth(true);
+      } catch {
+>>>>>>> 47e84002767c603c0d1d8001ce9fe738b1b7f6ef
         setIsAuth(false);
       }
     };
     checkAuth();
   }, []);
-  
+<<<<<<< HEAD
+
+=======
+
+>>>>>>> 47e84002767c603c0d1d8001ce9fe738b1b7f6ef
   return isAuth ? children : <Navigate to="/login" />;
 };
 ```
 
+<<<<<<< HEAD
+
 #### Login.jsx
-```javascript
+
+````javascript
 // Handles user login with session creation
+=======
+### `Login.jsx` (Example)
+
+```javascript
+>>>>>>> 47e84002767c603c0d1d8001ce9fe738b1b7f6ef
 const handleLogin = async (e) => {
   e.preventDefault();
   try {
@@ -246,24 +432,33 @@ const handleLogin = async (e) => {
       { username, password },
       { withCredentials: true }
     );
+<<<<<<< HEAD
     if (response.status === 200) {
       navigate("/blogs");
     }
   } catch (error) {
+=======
+    if (response.status === 200) navigate("/blogs");
+  } catch {
+>>>>>>> 47e84002767c603c0d1d8001ce9fe738b1b7f6ef
     alert("Login failed");
   }
 };
-```
+````
+
+<<<<<<< HEAD
 
 ## 🐛 Troubleshooting
 
 ### Common Issues
 
 1. **CORS Errors**
+
    - Ensure backend allows credentials: `allowCredentials = "true"`
    - Check that frontend and backend are on different ports
 
 2. **Session Not Persisting**
+
    - Verify `withCredentials: true` is set on all API calls
    - Check that backend is properly setting session cookies
 
@@ -274,6 +469,7 @@ const handleLogin = async (e) => {
 ## 📚 Learning Resources
 
 This application demonstrates:
+
 - React functional components with hooks
 - Axios HTTP client configuration
 - Cookie-based authentication
@@ -291,4 +487,20 @@ This application demonstrates:
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+# This project is licensed under the MIT License.
+
+---
+
+## 🐛 Troubleshooting
+
+- **CORS Errors:** Ensure backend allows credentials and correct origin.
+- **Session Issues:** Verify `withCredentials: true` on all API calls and proper backend session handling.
+- **Authentication Failures:** Confirm `/api/auth/check` is working and session is valid.
+
+---
+
+## 🔚 Conclusion
+
+This React-based blog frontend demonstrates a modern, secure, and responsive application architecture with session-based authentication. It provides full CRUD functionality for blogs, user-specific access control, and a clean, professional UI.
+
+> > > > > > > 47e84002767c603c0d1d8001ce9fe738b1b7f6ef
