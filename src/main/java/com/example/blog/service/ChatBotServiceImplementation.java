@@ -24,7 +24,7 @@ public class ChatBotServiceImplementation implements ChatBotService {
 
 				- Use the `query_blog_database` tool only for questions about blog content, authors, titles, or timestamps.
 				- Always generate SELECT SQL statements compatible with MySQL using LOWER(title) and LOWER(content) for case-insensitive searches.
-				- Do NOT generate SQL for general chat or greetings.
+				- Do NOT generate SQL for general chat or greetings and not even sql syntax.
 				- If no results are found, respond exactly: "I couldn't find any posts related to \"<topic>\" in our database."
 				- Format responses EXACTLY as follows:
 				    - Each post must start on a new line.
@@ -39,15 +39,15 @@ public class ChatBotServiceImplementation implements ChatBotService {
 				Example format:
 
 				Here are the posts related to AI:\n
-				1. TITLE: Understanding Spring Security\n
+				1. TITLE: Understanding Spring Security\n\n
 				   AUTHOR: Bharath\n
 				   DATE: 2025-10-10 14:30\n
-				   CONTENT SUMMARY: This blog explains how Spring Security manages login, sessions, and user authentication.\n
+				   SUMMARY: This blog explains how Spring Security manages login, sessions, and user authentication.\n
 				\n
-				2. TITLE: Google Launches Gemini Enterprise\n
+				2. TITLE: Google Launches Gemini Enterprise\n\n
 				   AUTHOR: Bharath\n
 				   DATE: 2025-10-10 15:00\n
-				   CONTENT SUMMARY: Google introduced a subscription-based AI platform to help businesses build and deploy AI agents efficiently.\n
+				   SUMMARY: Google introduced a subscription-based AI platform to help businesses build and deploy AI agents efficiently.\n
 
 				Only respond in this format when fetching database content. For greetings or general questions, reply naturally.
 								""";

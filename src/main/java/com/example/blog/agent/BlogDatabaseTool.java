@@ -1,7 +1,5 @@
 package com.example.blog.agent;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 
@@ -40,13 +38,13 @@ public class BlogDatabaseTool {
             - Use correct column names (id, author_name, content, subtitle, timestamp, title, user_id).
             - Filter using title, author_name, or keywords in content.
             - Sort by timestamp for recent posts.
-            - Return concise query results in plain text.
-            - Never include explanation or SQL in the output.
+            - Return the raw data as a list of objects (maps).
+            - Never include explanation or formatted output in the tool.
         """
     )
-    public String queryDatabase(String searchTerm) {
+    public List<Map<String, Object>> queryDatabase(String searchTerm) {
+    	System.out.println(searchTerm);
         try {
-            // ✅ MySQL-compatible query (case-insensitive)
             String sql = """
                 SELECT * FROM blog 
                 WHERE LOWER(title) LIKE ? 
@@ -57,45 +55,12 @@ public class BlogDatabaseTool {
             String likePattern = "%" + searchTerm.toLowerCase() + "%";
 
             List<Map<String, Object>> results = jdbcTemplate.queryForList(sql, likePattern, likePattern);
-
-            if (results.isEmpty()) {
-                return "I couldn't find any posts related to \"" + searchTerm + "\" in our Page.";
-            }
-
-            StringBuilder sb = new StringBuilder();
-            int count = 1;
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-
-            for (Map<String, Object> row : results) {
-                sb.append(count).append(". TITLE: ")
-                  .append(row.getOrDefault("title", "N/A")).append("\n")
-                  .append("   AUTHOR: ")
-                  .append(row.getOrDefault("author_name", "N/A")).append("\n");
-
-                Object ts = row.get("timestamp");
-                if (ts != null) {
-                    String formattedDate;
-                    if (ts instanceof LocalDateTime) {
-                        formattedDate = ((LocalDateTime) ts).format(formatter);
-                    } else {
-                        formattedDate = ts.toString();
-                    }
-                    sb.append("   DATE: ").append(formattedDate).append("\n");
-                } else {
-                    sb.append("   DATE: N/A\n");
-                }
-
-                sb.append("   CONTENT SUMMARY: ")
-                  .append(row.getOrDefault("content", "N/A")).append("\n\n");
-
-                count++;
-            }
-
-            return sb.toString().trim();
+            System.out.println(results);
+            return results; // returning raw structured data for LLM to format
 
         } catch (Exception e) {
             e.printStackTrace();
-            return "I couldn't retrieve posts at the moment. Please try again later.";
+            return List.of(); // return empty list if something goes wrong
         }
     }
 }
